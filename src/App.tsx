@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { ArrowLeft, ArrowRight, Check, ChevronRight, Heart, Leaf, MoveUpRight, Sparkles } from 'lucide-react'
+import { ArrowLeft, ArrowRight, Check, ChevronRight, Heart, Leaf, Sparkles } from 'lucide-react'
 import { buildCheckoutUrl, getQuizResult, heroImage, photoPath, questions } from './data/quiz'
 import { trackPixelEvent } from './lib/metaPixel'
 
@@ -197,7 +197,6 @@ function App() {
                 <li><span className="included-number">09</span><span>Bônus: Eliminando a Celulite</span></li>
               </ol>
             </section>
-            <div className="program-highlight"><span className="highlight-icon"><Heart size={19} /></span><span><strong>Seu próximo passo</strong><small>Você quer conferir {result.nextStep.toLowerCase()} Na página da Cakto, avalie se o programa combina com você antes de continuar.</small></span><MoveUpRight className="highlight-arrow" size={19} /></div>
             <a
               className="primary-button checkout-button"
               href={buildCheckoutUrl()}

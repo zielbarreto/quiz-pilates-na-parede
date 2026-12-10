@@ -94,16 +94,15 @@ h1, h2, p, figure { margin: 0; }
 .is-selected .option-check { color: white; background: var(--forest); border-color: var(--forest); }
 .privacy-note { margin-top: 17px; color: #617167; display: flex; align-items: center; gap: 7px; font-size: 11px; line-height: 1.5; }
 .privacy-note svg { color: #9cae9d; }
-.question-visual { width: 100%; height: clamp(390px, 43vw, 520px); max-height: 560px; min-height: 390px; position: relative; overflow: hidden; background: #dce2d7; border-radius: 48% 48% 5px 5px / 30% 30% 5px 5px; box-shadow: 0 18px 55px rgba(42,62,47,.13); }
-.question-visual::after { content: ""; position: absolute; inset: 45% 0 0; background: linear-gradient(180deg, transparent, rgba(25,48,35,.35)); }
-.question-visual img, .complete-image img { object-position: center 14%; }
-.question-visual img[src*="prancha"] { object-position: 65% center; }
-.question-visual figcaption { position: absolute; z-index: 1; left: 19px; bottom: 20px; display: flex; gap: 8px; align-items: center; color: white; font-size: 10px; letter-spacing: .12em; }
+.question-visual { width: 100%; height: clamp(390px, 43vw, 520px); max-height: 560px; min-height: 390px; position: relative; overflow: hidden; background: #dce2d7; border-radius: 16px; box-shadow: 0 18px 55px rgba(42,62,47,.13); }
+.question-visual img { object-fit: contain; object-position: center; height: calc(100% - 30px); }
+.complete-image img { object-position: center top; }
+.question-visual figcaption { position: absolute; z-index: 1; inset: auto 0 0; height: 30px; padding: 0 16px; background: var(--forest); display: flex; gap: 8px; align-items: center; color: white; font-size: 10px; letter-spacing: .12em; }
 .photo-line { width: 22px; height: 1px; background: var(--gold); }
 .quiz-footer { display: flex; justify-content: center; align-items: center; gap: 18px; color: #68776c; font-size: 10px; letter-spacing: .11em; }
 
 .complete-stage { max-width: 1220px; min-height: calc(100svh - 134px); margin: auto; padding: 44px clamp(24px, 6vw, 84px) 54px; display: grid; grid-template-columns: minmax(330px, .85fr) minmax(420px, 1.15fr); align-items: center; gap: clamp(44px, 8vw, 116px); }
-.complete-image { height: clamp(420px, 48vw, 550px); max-height: 600px; position: relative; overflow: hidden; border-radius: 48% 48% 5px 5px / 30% 30% 5px 5px; background: #d9e0d5; box-shadow: 0 20px 65px rgba(42,62,47,.15); }
+.complete-image { height: clamp(420px, 48vw, 550px); max-height: 600px; position: relative; overflow: hidden; border-radius: 16px; background: #d9e0d5; box-shadow: 0 20px 65px rgba(42,62,47,.15); }
 .complete-image::after { content: ""; position: absolute; inset: 55% 0 0; background: linear-gradient(180deg, transparent, rgba(29,54,39,.45)); }
 .complete-image-label { position: absolute; z-index: 1; left: 18px; right: 18px; bottom: 20px; color: white; display: flex; gap: 8px; align-items: center; font-size: 10px; letter-spacing: .11em; }
 .complete-image-label svg { color: #d7c499; }
@@ -121,12 +120,12 @@ h1, h2, p, figure { margin: 0; }
 .included-list li { min-height: 48px; padding: 8px 0; display: grid; grid-template-columns: 28px 1fr; gap: 11px; align-items: center; border-bottom: 1px solid rgba(36, 76, 58, .1); color: var(--ink); font-size: 12px; line-height: 1.45; }
 .included-list li:last-child { border-bottom: 0; }
 .included-number { width: 25px; height: 25px; border-radius: 50%; display: grid; place-items: center; color: var(--forest); background: #e8efe5; font-size: 10px; font-weight: 700; }
-.program-highlight { margin: 23px 0; padding: 16px; display: flex; align-items: center; gap: 13px; border: 1px solid rgba(198,166,107,.44); background: rgba(255,253,248,.66); }
-.highlight-icon { width: 37px; height: 37px; border-radius: 50%; display: grid; place-items: center; flex: none; color: var(--sage); background: #eaf0e7; }
-.program-highlight > span:nth-child(2) { flex: 1; display: flex; flex-direction: column; gap: 4px; }
-.program-highlight strong { color: var(--forest); font-size: 12px; }
-.program-highlight small { color: #65746a; font-size: 11px; }
-.highlight-arrow { color: var(--gold); }
+
+
+
+
+
+
 .checkout-button { background: #008348; width: 100%; min-height: 63px; justify-content: space-between; padding: 0 20px; font-size: 12px; letter-spacing: .045em; }
 .checkout-button:hover { background: #006d3b; }
 .restart-button { margin: 18px auto 0; display: flex; font-size: 10px; }
@@ -176,7 +175,7 @@ h1, h2, p, figure { margin: 0; }
   .back-button { gap: 6px; font-size: 10px; }
   .question-count { font-size: 10px; }
   .question-layout { display: flex; flex-direction: column-reverse; align-items: stretch; gap: 20px; padding: 18px 0 14px; min-height: 0; }
-  .question-visual { width: 100%; height: clamp(210px, 59vw, 310px); min-height: 0; max-height: none; border-radius: 44% 44% 4px 4px / 30% 30% 4px 4px; }
+  .question-visual { width: 100%; height: clamp(210px, 59vw, 310px); min-height: 0; max-height: none; border-radius: 16px; }
   .question-content { padding: 0 1px; }
   .question-eyebrow { margin-bottom: 9px; }
   .eyebrow-number { font-size: 19px; }
@@ -192,7 +191,7 @@ h1, h2, p, figure { margin: 0; }
   .privacy-note { margin-top: 13px; font-size: 10px; line-height: 1.45; }
   .quiz-footer { font-size: 9px; gap: 14px; letter-spacing: .07em; }
   .complete-stage { min-height: auto; display: flex; flex-direction: column; align-items: stretch; gap: 28px; padding: 28px 22px 45px; }
-  .complete-image { height: min(93vw, 380px); min-height: 260px; border-radius: 44% 44% 4px 4px / 30% 30% 4px 4px; }
+  .complete-image { height: min(93vw, 380px); min-height: 260px; border-radius: 16px; }
   .complete-copy h1 { font-size: clamp(40px, 11vw, 55px); }
   .complete-copy > p { font-size: 12px; }
   .included-content { margin: 18px 0 16px; }
@@ -202,7 +201,7 @@ h1, h2, p, figure { margin: 0; }
   .included-list { padding: 3px 14px 5px; }
   .included-list li { min-height: 45px; grid-template-columns: 26px 1fr; gap: 9px; font-size: 11px; }
   .included-number { width: 24px; height: 24px; font-size: 9px; }
-  .program-highlight { margin: 18px 0; padding: 13px; }
+
   .checkout-button { min-height: 59px; padding: 0 14px; font-size: 10px; gap: 9px; letter-spacing: .025em; }
   .complete-image-label { font-size: 9px; letter-spacing: .07em; }
   .site-footer { min-height: 49px; padding: 9px 20px; gap: 18px; font-size: 9px; }

@@ -18,7 +18,6 @@ export type QuizResult = {
   time: string
   frequency: string
   obstacle: string
-  nextStep: string
 }
 
 export const checkoutUrl = 'https://pay.cakto.com.br/325hsrx_494828'
@@ -57,8 +56,8 @@ export const questions: QuizQuestion[] = [
   },
   {
     prompt: 'Como está sua rotina de exercícios neste momento?',
-    imageId: 'apresentacao',
-    imageAlt: 'Vanessa sorrindo junto à parede da sala',
+    imageId: 'tenis',
+    imageAlt: 'Vanessa amarrando o tênis antes da prática',
     options: [
       { text: 'Estou começando agora.', imageId: '7500023', imageAlt: 'Mulher adulta se preparando para se movimentar em um tapete' },
       { text: 'Já pratiquei e quero retomar.', imageId: '6767997', imageAlt: 'Mulher praticando yoga em casa com uma aula online' },
@@ -97,8 +96,8 @@ export const questions: QuizQuestion[] = [
   },
   {
     prompt: 'O que mais combina com a forma como você gostaria de se movimentar?',
-    imageId: 'parede',
-    imageAlt: 'Vanessa em roupa de treino junto à parede',
+    imageId: 'apoio',
+    imageAlt: 'Vanessa apoiando as mãos na parede durante o exercício',
     options: [
       { text: 'Praticar em casa, no meu próprio ritmo.', imageId: '8520353', imageAlt: 'Mulher em roupa esportiva alongando com apoio de uma parede' },
       { text: 'Ter flexibilidade para escolher o horário.', imageId: '5132292', imageAlt: 'Mulher fazendo alongamento de perna junto à parede' },
@@ -107,8 +106,8 @@ export const questions: QuizQuestion[] = [
   },
   {
     prompt: 'O que ajudaria você a dar o primeiro passo com mais confiança?',
-    imageId: 'avanco',
-    imageAlt: 'Vanessa fazendo um avanço no tapete da sala',
+    imageId: 'tapete',
+    imageAlt: 'Vanessa desenrolando o tapete na sala',
     options: [
       { text: 'Começar com metas pequenas e realistas.', imageId: '8173431', imageAlt: 'Mulher praticando yoga em um ambiente tranquilo de casa' },
       { text: 'Entender como é a prática antes de escolher.', imageId: '36764381', imageAlt: 'Mulher praticando yoga em uma sala moderna e colorida' },
@@ -117,10 +116,10 @@ export const questions: QuizQuestion[] = [
   },
   {
     prompt: 'O que você quer conferir antes de escolher um programa?',
-    imageId: 'prancha',
-    imageAlt: 'Vanessa fazendo prancha sobre os antebraços',
+    imageId: 'tablet',
+    imageAlt: 'Vanessa consultando as aulas no tablet',
     options: [
-      { text: 'O conteúdo e o formato das aulas.', imageId: '8846563', imageAlt: 'Mulher praticando exercícios leves em sua sala' },
+      { text: 'O conteúdo e o formato das aulas.', imageId: '8173427', imageAlt: 'Mulher fazendo exercício na sala de estar' },
       { text: 'O valor e como funciona o acesso.', imageId: '6802944', imageAlt: 'Mulher em uma postura de yoga sobre um tapete na sala' },
       { text: 'As condições para decidir com tranquilidade.', imageId: '12603754', imageAlt: 'Mulher praticando uma postura de yoga em uma sala iluminada' },
     ],
@@ -156,6 +155,5 @@ export function getQuizResult(answers: Record<number, number>): QuizResult {
     time: answerText(2),
     frequency: answerText(3),
     obstacle: answerText(4),
-    nextStep: answerText(7),
   }
 }
