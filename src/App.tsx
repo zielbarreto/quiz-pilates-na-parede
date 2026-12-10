@@ -108,8 +108,6 @@ function App() {
               <img src={photoPath(heroImage.id, 960)} srcSet={`${photoPath(heroImage.id, 480)} 480w, ${photoPath(heroImage.id, 960)} 960w`} sizes="(max-width: 680px) 90vw, (max-width: 1024px) 42vw, 480px" alt={heroImage.alt} fetchPriority="high" decoding="async" onError={(event) => { event.currentTarget.style.visibility = 'hidden' }} />
               
             </div>
-            <span className="hero-orbit orbit-one" />
-            <span className="hero-orbit orbit-two" />
             <span className="hero-caption">movimento leve<br />feito em casa</span>
           </div>
           <div className="welcome-bottomline"><span>SEU MOMENTO</span><span className="bottomline-rule" /><span>UM PASSO DE CADA VEZ</span></div>
