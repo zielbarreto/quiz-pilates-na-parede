@@ -56,7 +56,7 @@ h1, h2, p, figure { margin: 0; }
 .hero-image-frame { width: 100%; height: clamp(350px, 42vw, 522px); overflow: hidden; border-radius: 48% 48% 5px 5px / 31% 31% 5px 5px; position: relative; z-index: 1; background: #dce1d8; box-shadow: 0 22px 70px rgba(42, 62, 47, .15); }
 .hero-image-frame::after { content: ""; inset: 0; position: absolute; background: linear-gradient(180deg, rgba(29, 54, 39, 0) 55%, rgba(29, 54, 39, .35)); pointer-events: none; }
 .hero-image-frame img, .question-visual img, .complete-image img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.hero-image-frame img { object-position: 53% center; }
+.hero-image-frame img { object-position: center 14%; }
 .hero-orbit { position: absolute; border: 1px solid rgba(108, 155, 117, .37); border-radius: 50%; z-index: 0; }
 .orbit-one { width: 126px; height: 126px; right: -15px; top: 36px; }
 .orbit-two { width: 82px; height: 82px; right: 7px; top: 58px; }
@@ -96,7 +96,8 @@ h1, h2, p, figure { margin: 0; }
 .privacy-note svg { color: #9cae9d; }
 .question-visual { width: 100%; height: clamp(390px, 43vw, 520px); max-height: 560px; min-height: 390px; position: relative; overflow: hidden; background: #dce2d7; border-radius: 48% 48% 5px 5px / 30% 30% 5px 5px; box-shadow: 0 18px 55px rgba(42,62,47,.13); }
 .question-visual::after { content: ""; position: absolute; inset: 45% 0 0; background: linear-gradient(180deg, transparent, rgba(25,48,35,.35)); }
-.question-visual img { object-position: center; }
+.question-visual img, .complete-image img { object-position: center 14%; }
+.question-visual img[src*="prancha"] { object-position: 65% center; }
 .question-visual figcaption { position: absolute; z-index: 1; left: 19px; bottom: 20px; display: flex; gap: 8px; align-items: center; color: white; font-size: 10px; letter-spacing: .12em; }
 .photo-line { width: 22px; height: 1px; background: var(--gold); }
 .quiz-footer { display: flex; justify-content: center; align-items: center; gap: 18px; color: #68776c; font-size: 10px; letter-spacing: .11em; }

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { ArrowLeft, ArrowRight, Check, ChevronRight, Heart, Leaf, MoveUpRight, Sparkles } from 'lucide-react'
-import { buildCheckoutUrl, getQuizResult, heroImage, imagePath, questions } from './data/quiz'
+import { buildCheckoutUrl, getQuizResult, heroImage, photoPath, questions } from './data/quiz'
 import { trackPixelEvent } from './lib/metaPixel'
 
 type Screen = 'welcome' | 'quiz' | 'complete'
@@ -105,7 +105,7 @@ function App() {
           </div>
           <div className="welcome-visual">
             <div className="hero-image-frame">
-              <img src={imagePath(heroImage.id)} alt={heroImage.alt} fetchPriority="high" decoding="async" onError={(event) => { event.currentTarget.style.visibility = 'hidden' }} />
+              <img src={photoPath(heroImage.id, 960)} srcSet={`${photoPath(heroImage.id, 480)} 480w, ${photoPath(heroImage.id, 960)} 960w`} sizes="(max-width: 680px) 90vw, (max-width: 1024px) 42vw, 480px" alt={heroImage.alt} fetchPriority="high" decoding="async" onError={(event) => { event.currentTarget.style.visibility = 'hidden' }} />
               
             </div>
             <span className="hero-orbit orbit-one" />
@@ -144,7 +144,7 @@ function App() {
                       aria-pressed={isSelected}
                       disabled={isAdvancing}
                     >
-                      <img src={imagePath(option.imageId)} alt={option.imageAlt} loading="lazy" decoding="async" onError={(event) => { event.currentTarget.style.visibility = 'hidden' }} />
+                      <img src={`/images/${option.imageId}.webp`} alt={option.imageAlt} loading="lazy" decoding="async" onError={(event) => { event.currentTarget.style.visibility = 'hidden' }} />
                       <span className="option-shade" />
                       <span className="option-letter">{String.fromCharCode(65 + optionIndex)}</span>
                       <span className="option-text">{option.text}</span>
@@ -156,7 +156,7 @@ function App() {
               <p className="privacy-note"><Heart size={13} /> Não pedimos seu nome ou contato. Suas escolhas não são enviadas à Meta; medimos apenas o avanço pelas etapas.</p>
             </div>
             <figure className="question-visual">
-              <img src={imagePath(question.imageId)} alt={question.imageAlt} loading="eager" decoding="async" onError={(event) => { event.currentTarget.style.visibility = 'hidden' }} />
+              <img src={photoPath(question.imageId, 960)} srcSet={`${photoPath(question.imageId, 480)} 480w, ${photoPath(question.imageId, 960)} 960w`} sizes="(max-width: 680px) 90vw, (max-width: 1024px) 42vw, 480px" alt={question.imageAlt} loading="eager" decoding="async" onError={(event) => { event.currentTarget.style.visibility = 'hidden' }} />
               <figcaption><span className="photo-line" /> MOVIMENTO NO SEU RITMO</figcaption>
             </figure>
           </div>
@@ -167,7 +167,7 @@ function App() {
       {screen === 'complete' && (
         <section className="complete-stage" aria-labelledby="complete-title">
           <div className="complete-image">
-            <img src={imagePath('36917074')} alt="Mulher adulta praticando exercícios em casa" loading="eager" decoding="async" onError={(event) => { event.currentTarget.style.visibility = 'hidden' }} />
+            <img src={photoPath('apresentacao', 960)} srcSet={`${photoPath('apresentacao', 480)} 480w, ${photoPath('apresentacao', 960)} 960w`} sizes="(max-width: 680px) 90vw, (max-width: 1024px) 42vw, 480px" alt="Vanessa sorrindo junto à parede da sala" loading="eager" decoding="async" onError={(event) => { event.currentTarget.style.visibility = 'hidden' }} />
             <div className="complete-image-label"><Leaf size={16} /> UM PASSO POSSÍVEL COMEÇA COM VOCÊ</div>
           </div>
           <div className="complete-copy">

@@ -37,18 +37,18 @@ export function buildCheckoutUrl() {
   return url.toString()
 }
 
-export const imagePath = (id: string) => `/images/${id}.jpg`
+export const photoPath = (id: string, width: 480 | 960) => `/images/vanessa-${id}-${width}.webp`
 
 export const heroImage = {
-  id: 'flow-wall-pilates-hero',
-  alt: 'Mulher praticando alongamento com apoio da parede em casa',
+  id: 'parede',
+  alt: 'Vanessa em roupa de treino junto à parede',
 }
 
 export const questions: QuizQuestion[] = [
   {
     prompt: 'Qual mudança você gostaria de priorizar na sua rotina de movimento?',
-    imageId: '7520236',
-    imageAlt: 'Mulher adulta praticando uma postura de alongamento em casa',
+    imageId: 'avanco',
+    imageAlt: 'Vanessa fazendo um avanço no tapete da sala',
     options: [
       { text: 'Criar um hábito de movimento que eu consiga manter.', imageId: '9004773', imageAlt: 'Mulher sentada no tapete durante uma pausa em casa' },
       { text: 'Explorar mobilidade e flexibilidade.', imageId: '6443479', imageAlt: 'Mulher adulta fazendo alongamento em um tapete' },
@@ -57,8 +57,8 @@ export const questions: QuizQuestion[] = [
   },
   {
     prompt: 'Como está sua rotina de exercícios neste momento?',
-    imageId: '6453947',
-    imageAlt: 'Mulher se alongando no chão de casa com luz natural',
+    imageId: 'apresentacao',
+    imageAlt: 'Vanessa sorrindo junto à parede da sala',
     options: [
       { text: 'Estou começando agora.', imageId: '7500023', imageAlt: 'Mulher adulta se preparando para se movimentar em um tapete' },
       { text: 'Já pratiquei e quero retomar.', imageId: '6767997', imageAlt: 'Mulher praticando yoga em casa com uma aula online' },
@@ -67,8 +67,8 @@ export const questions: QuizQuestion[] = [
   },
   {
     prompt: 'Quanto tempo parece realista reservar em um dia comum?',
-    imageId: '7530025',
-    imageAlt: 'Mulher adulta seguindo uma prática de movimento em casa',
+    imageId: 'prancha',
+    imageAlt: 'Vanessa fazendo prancha sobre os antebraços',
     options: [
       { text: 'Até 10 minutos.', imageId: '5262351', imageAlt: 'Mulher fazendo uma postura de equilíbrio dentro de casa' },
       { text: 'De 10 a 20 minutos.', imageId: '7670111', imageAlt: 'Mulher sentada em um tapete durante uma aula de yoga em casa' },
@@ -77,8 +77,8 @@ export const questions: QuizQuestion[] = [
   },
   {
     prompt: 'Quantos dias por semana você gostaria de reservar para se movimentar?',
-    imageId: '36730285',
-    imageAlt: 'Mulher se alongando em uma sala aconchegante',
+    imageId: 'gluteos',
+    imageAlt: 'Vanessa elevando uma perna com apoio no tapete',
     options: [
       { text: '1 ou 2 dias.', imageId: '4151724', imageAlt: 'Mulher praticando uma postura de yoga em sua sala' },
       { text: '3 ou 4 dias.', imageId: '6246251', imageAlt: 'Mulher adulta praticando yoga em uma sala com plantas' },
@@ -87,8 +87,8 @@ export const questions: QuizQuestion[] = [
   },
   {
     prompt: 'O que costuma dificultar a criação de uma rotina de movimento?',
-    imageId: '6593721',
-    imageAlt: 'Mulher usando o celular para acompanhar uma prática de exercícios em casa',
+    imageId: 'rotina',
+    imageAlt: 'Vanessa em pé no escritório',
     options: [
       { text: 'Minha agenda costuma ficar cheia.', imageId: '8846094', imageAlt: 'Mulher se alongando em uma sala ensolarada' },
       { text: 'Tenho dificuldade para manter a constância.', imageId: '8846361', imageAlt: 'Mulher em roupa confortável fazendo uma pausa para alongar' },
@@ -97,8 +97,8 @@ export const questions: QuizQuestion[] = [
   },
   {
     prompt: 'O que mais combina com a forma como você gostaria de se movimentar?',
-    imageId: 'flow-wall-pilates-question',
-    imageAlt: 'Mulher adulta praticando alongamento lateral com apoio da parede em casa',
+    imageId: 'parede',
+    imageAlt: 'Vanessa em roupa de treino junto à parede',
     options: [
       { text: 'Praticar em casa, no meu próprio ritmo.', imageId: '8520353', imageAlt: 'Mulher em roupa esportiva alongando com apoio de uma parede' },
       { text: 'Ter flexibilidade para escolher o horário.', imageId: '5132292', imageAlt: 'Mulher fazendo alongamento de perna junto à parede' },
@@ -107,8 +107,8 @@ export const questions: QuizQuestion[] = [
   },
   {
     prompt: 'O que ajudaria você a dar o primeiro passo com mais confiança?',
-    imageId: '4473622',
-    imageAlt: 'Mãe e filha sorrindo enquanto fazem um alongamento em casa',
+    imageId: 'avanco',
+    imageAlt: 'Vanessa fazendo um avanço no tapete da sala',
     options: [
       { text: 'Começar com metas pequenas e realistas.', imageId: '8173431', imageAlt: 'Mulher praticando yoga em um ambiente tranquilo de casa' },
       { text: 'Entender como é a prática antes de escolher.', imageId: '36764381', imageAlt: 'Mulher praticando yoga em uma sala moderna e colorida' },
@@ -117,8 +117,8 @@ export const questions: QuizQuestion[] = [
   },
   {
     prompt: 'O que você quer conferir antes de escolher um programa?',
-    imageId: '6926544',
-    imageAlt: 'Mulher usando uma parede como apoio para um alongamento',
+    imageId: 'prancha',
+    imageAlt: 'Vanessa fazendo prancha sobre os antebraços',
     options: [
       { text: 'O conteúdo e o formato das aulas.', imageId: '8846563', imageAlt: 'Mulher praticando exercícios leves em sua sala' },
       { text: 'O valor e como funciona o acesso.', imageId: '6802944', imageAlt: 'Mulher em uma postura de yoga sobre um tapete na sala' },
