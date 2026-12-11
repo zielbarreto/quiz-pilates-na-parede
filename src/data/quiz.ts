@@ -95,13 +95,13 @@ export const questions: QuizQuestion[] = [
     ],
   },
   {
-    prompt: 'Além do espelho, qual conquista faria você perceber que está mais forte?',
+    prompt: 'Qual momento faria você perceber que sua autoestima está mais forte?',
     imageId: 'apoio',
     imageAlt: 'Vanessa apoiando as mãos na parede durante o exercício',
     options: [
-      { text: 'Subir escadas com mais disposição.', imageId: '8520353', imageAlt: 'Mulher em roupa esportiva alongando com apoio de uma parede' },
-      { text: 'Manter o equilíbrio ao me apoiar em uma perna.', imageId: '5132292', imageAlt: 'Mulher fazendo alongamento de perna junto à parede' },
-      { text: 'Sustentar uma prancha com mais controle.', imageId: '8846582', imageAlt: 'Mulher adulta se alongando em sua sala de estar' },
+      { text: 'Olhar no espelho e gostar mais do que vejo.', imageId: '8520353', imageAlt: 'Mulher em roupa esportiva alongando com apoio de uma parede' },
+      { text: 'Vestir uma roupa de que gosto sem ficar me comparando.', imageId: '5132292', imageAlt: 'Mulher fazendo alongamento de perna junto à parede' },
+      { text: 'Sentir orgulho por reservar um tempo só para mim.', imageId: '8846582', imageAlt: 'Mulher adulta se alongando em sua sala de estar' },
     ],
   },
   {
