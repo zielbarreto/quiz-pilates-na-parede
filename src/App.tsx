@@ -105,7 +105,7 @@ function App() {
           </div>
           <div className="welcome-visual">
             <div className="hero-image-frame">
-              <img src={photoPath(heroImage.id, 960)} srcSet={`${photoPath(heroImage.id, 480)} 480w, ${photoPath(heroImage.id, 960)} 960w`} sizes="(max-width: 680px) 90vw, (max-width: 1024px) 42vw, 480px" alt={heroImage.alt} fetchPriority="high" decoding="async" onError={(event) => { event.currentTarget.style.visibility = 'hidden' }} />
+              <img src={photoPath(heroImage.id, 960)} srcSet={`${photoPath(heroImage.id, 360)} 360w, ${photoPath(heroImage.id, 480)} 480w, ${photoPath(heroImage.id, 768)} 768w, ${photoPath(heroImage.id, 960)} 960w`} sizes="(max-width: 680px) 90vw, (max-width: 1024px) 42vw, 480px" alt={heroImage.alt} fetchPriority="high" decoding="async" onError={(event) => { event.currentTarget.style.visibility = 'hidden' }} />
               
             </div>
             <span className="hero-caption">movimento leve<br />feito em casa</span>

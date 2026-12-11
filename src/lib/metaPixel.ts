@@ -25,6 +25,7 @@ export function initializeMetaPixel() {
 
   const script = document.createElement('script')
   script.async = true
+  script.setAttribute('fetchpriority', 'low')
   script.src = 'https://connect.facebook.net/pt_BR/fbevents.js'
   document.head.appendChild(script)
 

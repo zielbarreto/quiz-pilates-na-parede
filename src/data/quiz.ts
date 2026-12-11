@@ -36,7 +36,7 @@ export function buildCheckoutUrl() {
   return url.toString()
 }
 
-export const photoPath = (id: string, width: 480 | 960) => `/images/vanessa-${id}-${width}.webp`
+export const photoPath = (id: string, width: 360 | 480 | 768 | 960) => `/images/vanessa-${id}-${width}.webp`
 
 export const heroImage = {
   id: 'parede',
