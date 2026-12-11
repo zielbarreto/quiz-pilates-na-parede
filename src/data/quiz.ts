@@ -55,7 +55,7 @@ export const questions: QuizQuestion[] = [
     ],
   },
   {
-    prompt: 'Se a Vanessa abrisse o tapete com você hoje, de onde vocês começariam?',
+    prompt: 'De onde você começaria?',
     imageId: 'tenis',
     imageAlt: 'Vanessa amarrando o tênis antes da prática',
     options: [
