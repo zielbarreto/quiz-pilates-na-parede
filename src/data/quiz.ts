@@ -55,13 +55,13 @@ export const questions: QuizQuestion[] = [
     ],
   },
   {
-    prompt: 'De onde você começaria?',
+    prompt: 'Para você, o que faria o método de Pilates na Parede valer a pena?',
     imageId: 'tenis',
     imageAlt: 'Vanessa amarrando o tênis antes da prática',
     options: [
-      { text: 'Do primeiro movimento. Nunca fiz Pilates.', imageId: '7500023', imageAlt: 'Mulher adulta se preparando para se movimentar em um tapete' },
-      { text: 'De uma retomada. Já treinei e quero voltar.', imageId: '6767997', imageAlt: 'Mulher praticando yoga em casa com uma aula online' },
-      { text: 'De um novo desafio. Já treino com frequência.', imageId: '8846563', imageAlt: 'Mulher praticando exercícios leves em sua sala' },
+      { text: 'Aprender a ativar os glúteos que parecem “adormecidos” no agachamento.', imageId: '7500023', imageAlt: 'Mulher adulta se preparando para se movimentar em um tapete' },
+      { text: 'Entender como usar o abdômen para manter o tronco firme.', imageId: '6767997', imageAlt: 'Mulher praticando yoga em casa com uma aula online' },
+      { text: 'Usar o apoio da parede para trabalhar as pernas com mais controle.', imageId: '8846563', imageAlt: 'Mulher praticando exercícios leves em sua sala' },
     ],
   },
   {
