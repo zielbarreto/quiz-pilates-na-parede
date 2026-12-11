@@ -107,11 +107,11 @@ export const questions: QuizQuestion[] = [
   {
     prompt: 'O que faria você abrir a próxima aula, mesmo depois de um dia cheio?',
     imageId: 'tapete',
-    imageAlt: 'Vanessa desenrolando o tapete na sala',
+    imageAlt: 'Mulher desenrolando o tapete na sala',
     options: [
-      { text: 'Saber exatamente qual aula fazer.', imageId: '8173431', imageAlt: 'Mulher praticando yoga em um ambiente tranquilo de casa' },
-      { text: 'Poder treinar em casa, na hora que der.', imageId: '36764381', imageAlt: 'Mulher praticando yoga em uma sala moderna e colorida' },
-      { text: 'Acompanhar a Vanessa fazendo cada movimento.', imageId: '30500788', imageAlt: 'Mulher adulta praticando exercício no chão' },
+      { text: 'Ter a aula do dia marcada no cronograma. É só apertar o play.', imageId: '8173431', imageAlt: 'Mulher praticando yoga em um ambiente tranquilo de casa' },
+      { text: 'Poder estender o tapete em casa e treinar no horário que sobrar.', imageId: '36764381', imageAlt: 'Mulher praticando yoga em uma sala moderna e colorida' },
+      { text: 'Ver cada movimento em vídeo e repetir no meu ritmo.', imageId: '30500788', imageAlt: 'Mulher adulta praticando exercício no chão' },
     ],
   },
   {
