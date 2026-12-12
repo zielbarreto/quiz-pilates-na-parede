@@ -80,13 +80,15 @@ function App() {
 
   return (
     <main className="app-shell min-h-screen bg-sand text-forest">
-      <header className="site-header">
-        <a className="brand" href="#inicio" onClick={(event) => { event.preventDefault(); restart() }} aria-label="Pilates na Parede — início">
-          <span className="brand-mark" aria-hidden="true"><Leaf size={18} strokeWidth={1.8} /></span>
-          <span className="brand-name">movimento<span>em casa</span></span>
-        </a>
-        <div className="header-note"><span className="header-dot" /> seu momento, seu ritmo</div>
-      </header>
+      {screen !== 'complete' && (
+        <header className="site-header">
+          <a className="brand" href="#inicio" onClick={(event) => { event.preventDefault(); restart() }} aria-label="Pilates na Parede — início">
+            <span className="brand-mark" aria-hidden="true"><Leaf size={18} strokeWidth={1.8} /></span>
+            <span className="brand-name">movimento<span>em casa</span></span>
+          </a>
+          <div className="header-note"><span className="header-dot" /> seu momento, seu ritmo</div>
+        </header>
+      )}
 
       {screen === 'welcome' && (
         <section className="welcome-stage" aria-labelledby="welcome-title">
@@ -169,8 +171,7 @@ function App() {
             <div className="complete-image-label"><Leaf size={16} /> UM PASSO POSSÍVEL COMEÇA COM VOCÊ</div>
           </div>
           <div className="complete-copy">
-            <span className="eyebrow"><span className="complete-check"><Check size={13} /></span> SEU RESULTADO</span>
-            <h1 id="complete-title">Seu ponto de partida <em>para este momento.</em></h1>
+            <h1 id="complete-title">Seu resultado!</h1>
             <h2 className="result-title">{result.title}</h2>
             <p>{result.description}</p>
             <a
