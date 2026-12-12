@@ -184,18 +184,18 @@ h1, h2, p, figure { margin: 0; }
 @media (max-width: 680px) {
   .site-header { height: 65px; padding: 0 20px; }
   .header-note { font-size: 10px; letter-spacing: .01em; }
-  .welcome-stage { min-height: auto; padding: 42px 22px 64px; display: flex; flex-direction: column; align-items: stretch; gap: 33px; }
+  .welcome-stage { min-height: auto; padding: 16px clamp(16px, 5vw, 22px) 22px; display: flex; flex-direction: column; align-items: stretch; gap: 16px; }
   .welcome-copy { padding: 0; }
   .eyebrow { font-size: 10px; letter-spacing: .1em; }
-  .welcome-copy h1 { max-width: 520px; margin: 17px 0 15px; font-size: clamp(42px, 12vw, 57px); line-height: .99; }
-  .welcome-subtitle { max-width: 500px; font-size: 13px; line-height: 1.75; }
-  .welcome-button { width: 100%; min-height: 56px; margin-top: 24px; justify-content: space-between; }
-  .welcome-points { margin-top: 17px; justify-content: flex-start; gap: 9px 16px; font-size: 11px; }
-  .welcome-visual { width: min(100%, 470px); padding: 0 16px 16px 0; align-self: center; }
-  .hero-image-frame { height: min(102vw, 440px); min-height: 315px; border-radius: 16px; }
+  .welcome-copy h1 { max-width: 520px; margin: 10px 0; font-size: clamp(32px, 8.8vw, 48px); line-height: 1.03; }
+  .welcome-subtitle { max-width: 500px; font-size: 13px; line-height: 1.5; }
+  .welcome-button { width: 100%; min-height: 52px; margin-top: 14px; padding-inline: 15px; gap: 8px; justify-content: space-between; }
+  .welcome-points { margin-top: 10px; justify-content: flex-start; gap: 5px 12px; font-size: 11px; }
+  .welcome-visual { width: min(100%, 470px); padding: 0; align-self: center; }
+  .hero-image-frame { height: clamp(124px, 26svh, 245px); }
   .orbit-one { width: 85px; height: 85px; right: -1px; top: 10px; }
   .orbit-two { width: 57px; height: 57px; right: 13px; top: 24px; }
-  .hero-caption { right: 28px; bottom: 34px; font-size: 14px; }
+  .hero-caption { right: 14px; bottom: 12px; font-size: 14px; }
   .welcome-bottomline { display: none; }
   .quiz-stage { width: calc(100% - 36px); min-height: auto; padding: 20px 0 32px; }
   .quiz-topline { margin-bottom: 12px; }
