@@ -173,6 +173,16 @@ function App() {
             <h1 id="complete-title">Seu ponto de partida <em>para este momento.</em></h1>
             <h2 className="result-title">{result.title}</h2>
             <p>{result.description}</p>
+            <a
+              className="primary-button checkout-button"
+              href={buildCheckoutUrl()}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => trackPixelEvent('CheckoutClick', { content_name: 'Pilates na Parede' })}
+            >
+              QUERO CONHECER O PROGRAMA <ArrowRight size={18} />
+            </a>
+            <p className="result-note">A Cakto abrirá em uma nova aba. A compra só é concluída se você decidir finalizar o pagamento.</p>
             <div className="result-details" aria-label="Resumo das suas respostas">
               <div className="result-detail"><span>Seu foco</span><strong>{result.focus}</strong></div>
               <div className="result-detail"><span>Tempo que gostaria de reservar</span><strong>{result.time}</strong></div>
@@ -197,16 +207,6 @@ function App() {
                 <li><span className="included-number">09</span><span>Bônus: Eliminando a Celulite</span></li>
               </ol>
             </section>
-            <a
-              className="primary-button checkout-button"
-              href={buildCheckoutUrl()}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => trackPixelEvent('CheckoutClick', { content_name: 'Pilates na Parede' })}
-            >
-              QUERO CONHECER O PROGRAMA <ArrowRight size={18} />
-            </a>
-            <p className="result-note">A Cakto abrirá em uma nova aba. A compra só é concluída se você decidir finalizar o pagamento.</p>
             <button className="restart-button" onClick={restart}><ArrowLeft size={14} /> Refazer o quiz</button>
           </div>
         </section>
