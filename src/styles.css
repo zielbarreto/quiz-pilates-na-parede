@@ -235,9 +235,9 @@ h1, h2, p, figure { margin: 0; }
 }
 
 @media (max-width: 680px) {
-  .app-shell:has(.quiz-stage > .progress-track[aria-valuenow="1"]) .site-header { height: 52px; }
+  .app-shell:has(.quiz-stage > .progress-track:is([aria-valuenow="1"], [aria-valuenow="2"])) .site-header { height: 52px; }
 
-  .quiz-stage:has(> .progress-track[aria-valuenow="1"]) {
+  .quiz-stage:has(> .progress-track:is([aria-valuenow="1"], [aria-valuenow="2"])) {
     padding: 8px 0 16px;
 
     & .quiz-topline { margin-bottom: 4px; }
@@ -258,6 +258,11 @@ h1, h2, p, figure { margin: 0; }
     & .question-visual img { height: calc(100% - 22px); }
     & .question-visual figcaption { height: 22px; }
   }
+}
+
+@media (max-width: 680px) and (max-height: 520px) {
+  .quiz-stage:has(> .progress-track[aria-valuenow="2"]) .question-hint { display: none; }
+  .quiz-stage:has(> .progress-track[aria-valuenow="2"]) .options-list { margin-top: 8px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
