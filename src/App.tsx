@@ -108,7 +108,7 @@ function App() {
               <img src={photoPath(heroImage.id, 960)} srcSet={`${photoPath(heroImage.id, 360)} 360w, ${photoPath(heroImage.id, 480)} 480w, ${photoPath(heroImage.id, 768)} 768w, ${photoPath(heroImage.id, 960)} 960w`} sizes="(max-width: 680px) 90vw, (max-width: 1024px) 42vw, 480px" alt={heroImage.alt} fetchPriority="high" decoding="async" onError={(event) => { event.currentTarget.style.visibility = 'hidden' }} />
               
             </div>
-            <span className="hero-caption">movimento leve<br />feito em casa</span>
+            <span className="hero-caption">Sua parede.<br />Seu treino.</span>
           </div>
           <div className="welcome-bottomline"><span>SEU MOMENTO</span><span className="bottomline-rule" /><span>UM PASSO DE CADA VEZ</span></div>
         </section>
@@ -213,7 +213,7 @@ function App() {
       )}
 
       <footer className="site-footer">
-        <span>© {new Date().getFullYear()} movimento em casa</span>
+        <span>© movimento em casa</span>
         <span className="footer-heart"><Heart size={12} /> feito para você</span>
       </footer>
     </main>
