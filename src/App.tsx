@@ -94,13 +94,13 @@ function App() {
         <section className="welcome-stage" aria-labelledby="welcome-title">
           <div className="welcome-copy">
             <span className="eyebrow"><Sparkles size={14} /> QUIZ GRATUITO · PILATES NA PAREDE</span>
-            <h1 id="welcome-title">Quer treinar em casa, mas <em>não sabe por onde começar?</em></h1>
-            <p className="welcome-subtitle">Escolha seu foco entre barriga, bumbum e pernas. Veja qual aula fazer primeiro e como encaixar o treino na sua semana.</p>
+            <h1 id="welcome-title">Sem tempo pra academia? <em>Fortaleça a barriga, as pernas e o bumbum em casa.</em></h1>
+            <p className="welcome-subtitle">Responda a {questions.length} perguntas pra saber qual aula fazer primeiro e como encaixar o Pilates na sua semana.</p>
             <button className="primary-button welcome-button" onClick={beginQuiz}>
-              QUERO SABER COMO COMEÇAR <ArrowRight size={18} />
+              DESCOBRIR MINHA AULA <ArrowRight size={18} />
             </button>
             <div className="welcome-points" aria-label="Sobre o quiz">
-              <span><Check size={15} /> {questions.length} perguntas rápidas</span>
+              <span><Check size={15} /> Grátis</span>
               <span><Heart size={15} /> Resultado na hora</span>
               <span><Check size={15} /> Sem cadastro</span>
             </div>
