@@ -11,15 +11,6 @@ export type QuizQuestion = {
   options: [QuizOption, QuizOption, QuizOption]
 }
 
-export type QuizResult = {
-  title: string
-  description: string
-  focus: string
-  time: string
-  frequency: string
-  obstacle: string
-}
-
 export const checkoutUrl = 'https://pay.cakto.com.br/325hsrx_494828'
 
 const trackingParameters = ['src', 'sck', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content']
@@ -55,13 +46,13 @@ export const questions: QuizQuestion[] = [
     ],
   },
   {
-    prompt: 'Para você, o que faria o método de Pilates na Parede valer a pena?',
+    prompt: 'Qual é a sua experiência com Pilates?',
     imageId: 'tenis',
     imageAlt: 'Vanessa amarrando o tênis antes da prática',
     options: [
-      { text: 'Aprender a ativar os glúteos que parecem “adormecidos” no agachamento.', imageId: '7500023', imageAlt: 'Mulher adulta se preparando para se movimentar em um tapete' },
-      { text: 'Entender como usar o abdômen para manter o tronco firme.', imageId: '6767997', imageAlt: 'Mulher praticando yoga em casa com uma aula online' },
-      { text: 'Usar o apoio da parede para trabalhar as pernas com mais controle.', imageId: '8846563', imageAlt: 'Mulher praticando exercícios leves em sua sala' },
+      { text: 'Nunca fiz Pilates. Quero começar do zero.', imageId: '7500023', imageAlt: 'Mulher adulta se preparando para se movimentar em um tapete' },
+      { text: 'Já fiz algumas aulas e quero retomar.', imageId: '6767997', imageAlt: 'Mulher praticando yoga em casa com uma aula online' },
+      { text: 'Pratico com frequência e quero avançar.', imageId: '8846563', imageAlt: 'Mulher praticando exercícios leves em sua sala' },
     ],
   },
   {
@@ -94,66 +85,4 @@ export const questions: QuizQuestion[] = [
       { text: 'Começo com vontade, mas perco o ritmo.', imageId: '7155365', imageAlt: 'Mulher se movimentando em um ambiente doméstico' },
     ],
   },
-  {
-    prompt: 'Qual momento faria você perceber que sua autoestima está mais forte?',
-    imageId: 'apoio',
-    imageAlt: 'Vanessa apoiando as mãos na parede durante o exercício',
-    options: [
-      { text: 'Olhar no espelho e gostar mais do que vejo.', imageId: '8520353', imageAlt: 'Mulher em roupa esportiva alongando com apoio de uma parede' },
-      { text: 'Vestir uma roupa de que gosto sem ficar me comparando.', imageId: '5132292', imageAlt: 'Mulher fazendo alongamento de perna junto à parede' },
-      { text: 'Sentir orgulho por reservar um tempo só para mim.', imageId: '8846582', imageAlt: 'Mulher adulta se alongando em sua sala de estar' },
-    ],
-  },
-  {
-    prompt: 'O que faria você abrir a próxima aula, mesmo depois de um dia cheio?',
-    imageId: 'tapete',
-    imageAlt: 'Mulher desenrolando o tapete na sala',
-    options: [
-      { text: 'Ter a aula do dia marcada no cronograma. É só apertar o play.', imageId: '8173431', imageAlt: 'Mulher praticando yoga em um ambiente tranquilo de casa' },
-      { text: 'Poder estender o tapete em casa e treinar no horário que sobrar.', imageId: '36764381', imageAlt: 'Mulher praticando yoga em uma sala moderna e colorida' },
-      { text: 'Ver cada movimento em vídeo e repetir no meu ritmo.', imageId: '30500788', imageAlt: 'Mulher adulta praticando exercício no chão' },
-    ],
-  },
-  {
-    prompt: 'Se o programa estivesse aberto no seu celular agora, o que você veria primeiro?',
-    imageId: 'tablet',
-    imageAlt: 'Vanessa consultando as aulas no tablet',
-    options: [
-      { text: 'O guia de Pilates para iniciantes.', imageId: '8173427', imageAlt: 'Mulher fazendo exercício na sala de estar' },
-      { text: 'As aulas de nível intermediário.', imageId: '6802944', imageAlt: 'Mulher em uma postura de yoga sobre um tapete na sala' },
-      { text: 'O bônus Bumbum dos Sonhos.', imageId: '12603754', imageAlt: 'Mulher praticando uma postura de yoga em uma sala iluminada' },
-    ],
-  },
 ]
-
-export function getQuizResult(answers: Record<number, number>): QuizResult {
-  const answerText = (questionIndex: number) => {
-    const selectedIndex = answers[questionIndex] ?? 0
-    return questions[questionIndex].options[selectedIndex]?.text ?? questions[questionIndex].options[0].text
-  }
-
-  const profiles = [
-    {
-      title: 'Seu foco é a cintura',
-      description: 'Você escolheu modelar a cintura. Na prática, seu ponto de partida é aprender a usar o abdômen para manter o tronco estável durante os movimentos.',
-    },
-    {
-      title: 'Seu foco são os glúteos',
-      description: 'Você quer um bumbum mais empinado. O bônus Bumbum dos Sonhos é a parte do programa mais ligada ao seu objetivo de trabalhar os glúteos.',
-    },
-    {
-      title: 'Seu foco são as pernas',
-      description: 'Você quer pernas mais fortes e definidas. Ao acompanhar as aulas, vale observar uma mudança concreta: quanto controle você tem ao dobrar os joelhos e voltar à posição inicial.',
-    },
-  ]
-
-  const selectedProfile = profiles[answers[0] ?? 0] ?? profiles[0]
-
-  return {
-    ...selectedProfile,
-    focus: answerText(0),
-    time: answerText(2),
-    frequency: answerText(3),
-    obstacle: answerText(4),
-  }
-}

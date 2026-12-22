@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import { ArrowLeft, ArrowRight, Check, ChevronRight, Heart, Leaf, Sparkles } from 'lucide-react'
-import { buildCheckoutUrl, getQuizResult, heroImage, photoPath, questions } from './data/quiz'
+import { heroImage, photoPath, questions } from './data/quiz'
 import { trackPixelEvent } from './lib/metaPixel'
+import ResultPage from './ResultPage'
 
 type Screen = 'welcome' | 'quiz' | 'complete'
 
@@ -14,7 +15,6 @@ function App() {
   const completedSteps = useRef(new Set<number>())
   const question = questions[questionIndex]
   const selectedOption = answers[questionIndex]
-  const result = getQuizResult(answers)
 
   useEffect(() => {
     return () => {
@@ -95,12 +95,12 @@ function App() {
           <div className="welcome-copy">
             <span className="eyebrow"><Sparkles size={14} /> QUIZ GRATUITO · PILATES NA PAREDE</span>
             <h1 id="welcome-title">Encontre um jeito mais simples de se movimentar <em>em casa.</em></h1>
-            <p className="welcome-subtitle">Responda a 8 perguntas rápidas e descubra um ponto de partida que combina com seu momento, seu tempo e sua rotina.</p>
+            <p className="welcome-subtitle">Responda a {questions.length} perguntas rápidas e descubra um ponto de partida que combina com seu momento, seu tempo e sua rotina.</p>
             <button className="primary-button welcome-button" onClick={beginQuiz}>
               DESCOBRIR MEU PONTO DE PARTIDA <ArrowRight size={18} />
             </button>
             <div className="welcome-points" aria-label="Sobre o quiz">
-              <span><Check size={15} /> 8 perguntas rápidas</span>
+              <span><Check size={15} /> {questions.length} perguntas rápidas</span>
               <span><Heart size={15} /> Resultado na hora</span>
               <span><Check size={15} /> Sem cadastro</span>
             </div>
@@ -164,54 +164,7 @@ function App() {
         </section>
       )}
 
-      {screen === 'complete' && (
-        <section className="complete-stage" aria-labelledby="complete-title">
-          <div className="complete-image">
-            <img src={photoPath('apresentacao', 960)} srcSet={`${photoPath('apresentacao', 480)} 480w, ${photoPath('apresentacao', 960)} 960w`} sizes="(max-width: 680px) 90vw, (max-width: 1024px) 42vw, 480px" alt="Vanessa sorrindo junto à parede da sala" loading="eager" decoding="async" onError={(event) => { event.currentTarget.style.visibility = 'hidden' }} />
-            <div className="complete-image-label"><Leaf size={16} /> UM PASSO POSSÍVEL COMEÇA COM VOCÊ</div>
-          </div>
-          <div className="complete-copy">
-            <h1 id="complete-title">Seu resultado!</h1>
-            <h2 className="result-title">{result.title}</h2>
-            <p>{result.description}</p>
-            <a
-              className="primary-button checkout-button"
-              href={buildCheckoutUrl()}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => trackPixelEvent('CheckoutClick', { content_name: 'Pilates na Parede' })}
-            >
-              QUERO CONHECER O PROGRAMA <ArrowRight size={18} />
-            </a>
-            <p className="result-note">A Cakto abrirá em uma nova aba. A compra só é concluída se você decidir finalizar o pagamento.</p>
-            <div className="result-details" aria-label="Resumo das suas respostas">
-              <div className="result-detail"><span>Seu foco</span><strong>{result.focus}</strong></div>
-              <div className="result-detail"><span>Tempo que gostaria de reservar</span><strong>{result.time}</strong></div>
-              <div className="result-detail"><span>Frequência desejada</span><strong>{result.frequency}</strong></div>
-              <div className="result-detail"><span>Desafio que quer contornar</span><strong>{result.obstacle}</strong></div>
-            </div>
-            <section className="included-content" aria-labelledby="included-content-title">
-              <div className="included-heading">
-                <span className="included-kicker">CONTEÚDO DO PROGRAMA</span>
-                <h3 id="included-content-title">O QUE VOCÊ RECEBE</h3>
-                <p className="included-content-intro">9 módulos em vídeo, com 1 aula cada.</p>
-              </div>
-              <ol className="included-list">
-                <li><span className="included-number">01</span><span>Comece por aqui</span></li>
-                <li><span className="included-number">02</span><span>Guia de alimentação</span></li>
-                <li><span className="included-number">03</span><span>Aquecimento</span></li>
-                <li><span className="included-number">04</span><span>Guia de Pilates Iniciante</span></li>
-                <li><span className="included-number">05</span><span>Guia de Pilates Intermediário</span></li>
-                <li><span className="included-number">06</span><span>Aplicativo (Novidade)</span></li>
-                <li><span className="included-number">07</span><span>Bônus: Bumbum dos Sonhos</span></li>
-                <li><span className="included-number">08</span><span>Bônus: Eliminando a Flacidez</span></li>
-                <li><span className="included-number">09</span><span>Bônus: Eliminando a Celulite</span></li>
-              </ol>
-            </section>
-            <button className="restart-button" onClick={restart}><ArrowLeft size={14} /> Refazer o quiz</button>
-          </div>
-        </section>
-      )}
+      {screen === 'complete' && <ResultPage answers={answers} onRestart={restart} />}
 
       <footer className="site-footer">
         <span>© movimento em casa</span>
