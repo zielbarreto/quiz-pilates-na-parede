@@ -93,9 +93,9 @@ function App() {
       {screen === 'welcome' && (
         <section className="welcome-stage" aria-labelledby="welcome-title">
           <div className="welcome-copy">
-            <span className="eyebrow"><Sparkles size={14} /> QUIZ GRATUITO · PILATES NA PAREDE</span>
-            <h1 id="welcome-title">Cansada de treinar <em>e não ver diferença no espelho?</em></h1>
-            <p className="welcome-subtitle">Com o Pilates na Parede, você segue uma sequência de aulas em casa pra <strong>firmar o bumbum, definir as pernas e afinar a cintura.</strong></p>
+            <span className="eyebrow"><Sparkles size={14} /> QUIZ GRATUITO</span>
+            <h1 id="welcome-title">Pilates na Parede <em>para afinar a cintura, empinar o bumbum e definir as pernas em casa</em></h1>
+            <p className="welcome-subtitle">Siga uma <strong>sequência de videoaulas</strong> que mostra exatamente quais movimentos fazer, mesmo que você nunca tenha praticado Pilates.</p>
             <button className="primary-button welcome-button" onClick={beginQuiz}>
               DESCOBRIR POR ONDE COMEÇAR <ArrowRight size={18} />
             </button>

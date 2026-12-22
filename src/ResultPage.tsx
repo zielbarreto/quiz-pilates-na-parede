@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react'
-import { ArrowRight, CalendarDays, Check, ChevronDown, Clock3, Leaf, LockKeyhole, RotateCcw, ShieldCheck, Smartphone, Video } from 'lucide-react'
+import { ArrowRight, CalendarDays, Check, ChevronDown, Clock3, Leaf, LockKeyhole, RotateCcw, ShieldCheck, Gift, Video } from 'lucide-react'
 import { buildCheckoutUrl, photoPath } from './data/quiz'
 import { getQuizResult } from './data/result'
 import { trackPixelEvent } from './lib/metaPixel'
@@ -7,7 +7,7 @@ import './result.css'
 
 const modules = [
   'Comece por aqui', 'Guia de alimentação', 'Aquecimento', 'Guia de Pilates Iniciante',
-  'Guia de Pilates Intermediário', 'Aplicativo', 'Bônus: Bumbum dos Sonhos',
+  'Guia de Pilates Intermediário', 'Bônus: Bumbum dos Sonhos',
   'Bônus: Eliminando a Flacidez', 'Bônus: Eliminando a Celulite',
 ]
 
@@ -57,13 +57,13 @@ export default function ResultPage({ answers, onRestart }: Props) {
       <section className="program" aria-labelledby="program-title">
         <div className="plan-wrap program-inner">
           <div className="program-copy">
-            <div className="plan-label">Conheça o programa</div>
+            <div className="plan-label">Conheça o curso em videoaulas</div>
             <h2 id="program-title">Pilates na Parede</h2>
             <p>{benefit}</p>
             <ul>
-              <li><Video />9 aulas em vídeo pra seguir no seu ritmo.</li>
+              <li><Video />Videoaulas passo a passo pra seguir no seu ritmo.</li>
               <li><CalendarDays />Aulas para iniciantes e para quem já pratica.</li>
-              <li><Smartphone />Aplicativo, guia de alimentação e 3 bônus.</li>
+              <li><Gift />Guia de alimentação e 3 bônus.</li>
             </ul>
           </div>
           <div className="plan-order">
@@ -85,7 +85,7 @@ export default function ResultPage({ answers, onRestart }: Props) {
           <h2 id="more-title">E se o dia for corrido?</h2>
           <p>{time.tip}</p>
           <details>
-            <summary>Quais são as 9 aulas?<ChevronDown /></summary>
+            <summary>O que está incluído no curso?<ChevronDown /></summary>
             <ol>{modules.map((name, i) => (
               <li key={name}><span>0{i + 1}</span>{name}{name === level.guide && <small>Para você</small>}</li>
             ))}</ol>
