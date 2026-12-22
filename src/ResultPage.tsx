@@ -49,7 +49,7 @@ export default function ResultPage({ answers, onRestart }: Props) {
         <figure className="plan-portrait">
           <img src={photoPath('apresentacao', 480)}
             srcSet={`${photoPath('apresentacao', 480)} 480w, ${photoPath('apresentacao', 960)} 960w`}
-            sizes="(max-width: 740px) 33vw, 410px" alt="Vanessa em pé junto à parede" fetchPriority="high" />
+            sizes="(max-width: 740px) 38vw, 386px" alt="Vanessa em pé junto à parede" fetchPriority="high" />
           <figcaption><Leaf aria-hidden="true" size={17} /> Pilates na Parede</figcaption>
         </figure>
       </div>
@@ -79,7 +79,7 @@ export default function ResultPage({ answers, onRestart }: Props) {
 
       <section className="plan-wrap plan-more" aria-labelledby="more-title">
         <img src={photoPath('tablet', 480)} srcSet={`${photoPath('tablet', 480)} 480w, ${photoPath('tablet', 960)} 960w`}
-          sizes="(max-width: 740px) 92vw, 400px" alt="Mulher consultando um tablet na sala" loading="lazy" />
+          sizes="(max-width: 740px) 92vw, 460px" alt="Mulher consultando um tablet na sala" loading="lazy" />
         <div>
           <div className="plan-label">Dúvidas sobre o programa</div>
           <h2 id="more-title">E se o dia for corrido?</h2>
