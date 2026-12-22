@@ -86,7 +86,7 @@ function App() {
             <span className="brand-mark" aria-hidden="true"><Leaf size={18} strokeWidth={1.8} /></span>
             <span className="brand-name">movimento<span>em casa</span></span>
           </a>
-          <div className="header-note"><span className="header-dot" /> seu momento, seu ritmo</div>
+          <div className="header-note"><span className="header-dot" /> treine no seu horário</div>
         </header>
       )}
 
@@ -94,10 +94,10 @@ function App() {
         <section className="welcome-stage" aria-labelledby="welcome-title">
           <div className="welcome-copy">
             <span className="eyebrow"><Sparkles size={14} /> QUIZ GRATUITO · PILATES NA PAREDE</span>
-            <h1 id="welcome-title">Encontre um jeito mais simples de se movimentar <em>em casa.</em></h1>
-            <p className="welcome-subtitle">Responda a {questions.length} perguntas rápidas e descubra um ponto de partida que combina com seu momento, seu tempo e sua rotina.</p>
+            <h1 id="welcome-title">Quer treinar em casa, mas <em>não sabe por onde começar?</em></h1>
+            <p className="welcome-subtitle">Escolha seu foco entre barriga, bumbum e pernas. Veja qual aula fazer primeiro e como encaixar o treino na sua semana.</p>
             <button className="primary-button welcome-button" onClick={beginQuiz}>
-              DESCOBRIR MEU PONTO DE PARTIDA <ArrowRight size={18} />
+              QUERO SABER COMO COMEÇAR <ArrowRight size={18} />
             </button>
             <div className="welcome-points" aria-label="Sobre o quiz">
               <span><Check size={15} /> {questions.length} perguntas rápidas</span>
@@ -110,9 +110,9 @@ function App() {
               <img src={photoPath(heroImage.id, 960)} srcSet={`${photoPath(heroImage.id, 360)} 360w, ${photoPath(heroImage.id, 480)} 480w, ${photoPath(heroImage.id, 768)} 768w, ${photoPath(heroImage.id, 960)} 960w`} sizes="(max-width: 680px) 90vw, (max-width: 1024px) 42vw, 480px" alt={heroImage.alt} fetchPriority="high" decoding="async" onError={(event) => { event.currentTarget.style.visibility = 'hidden' }} />
               
             </div>
-            <span className="hero-caption">Sua parede.<br />Seu treino.</span>
+            <span className="hero-caption">Pilates<br />na Parede</span>
           </div>
-          <div className="welcome-bottomline"><span>SEU MOMENTO</span><span className="bottomline-rule" /><span>UM PASSO DE CADA VEZ</span></div>
+          <div className="welcome-bottomline"><span>TREINE EM CASA</span><span className="bottomline-rule" /><span>NO HORÁRIO QUE VOCÊ PUDER</span></div>
         </section>
       )}
 
@@ -130,9 +130,9 @@ function App() {
 
           <div className="question-layout question-enter" key={questionIndex}>
             <div className="question-content">
-              <span className="eyebrow question-eyebrow"><span className="eyebrow-number">0{questionIndex + 1}</span> SUA ROTINA</span>
+              <span className="eyebrow question-eyebrow"><span className="eyebrow-number">0{questionIndex + 1}</span> {question.topic}</span>
               <h2 id="question-title">{question.prompt}</h2>
-              <p className="question-hint">Não existe resposta certa. Escolha a opção que mais combina com você.</p>
+              <p className="question-hint">{question.hint}</p>
               <div className="options-list" role="group" aria-label="Alternativas de resposta">
                 {question.options.map((option, optionIndex) => {
                   const isSelected = selectedOption === optionIndex
@@ -153,14 +153,14 @@ function App() {
                   )
                 })}
               </div>
-              <p className="privacy-note"><Heart size={13} /> Não pedimos seu nome ou contato. Suas escolhas não são enviadas à Meta; medimos apenas o avanço pelas etapas.</p>
+              <p className="privacy-note"><Heart size={13} /> Sem cadastro. A Meta recebe as etapas que você conclui, mas não as suas respostas.</p>
             </div>
             <figure className="question-visual">
               <img src={photoPath(question.imageId, 960)} srcSet={`${photoPath(question.imageId, 480)} 480w, ${photoPath(question.imageId, 960)} 960w`} sizes="(max-width: 680px) 90vw, (max-width: 1024px) 42vw, 480px" alt={question.imageAlt} loading="eager" decoding="async" onError={(event) => { event.currentTarget.style.visibility = 'hidden' }} />
-              <figcaption><span className="photo-line" /> MOVIMENTO NO SEU RITMO</figcaption>
+              <figcaption><span className="photo-line" /> PILATES NA PAREDE</figcaption>
             </figure>
           </div>
-          <div className="quiz-footer"><span>UM PASSO DE CADA VEZ</span><span className="footer-dot" /><span>SEM PRESSA, NO SEU RITMO</span></div>
+          <div className="quiz-footer"><span>RESULTADO NA HORA</span><span className="footer-dot" /><span>SEM CADASTRO</span></div>
         </section>
       )}
 
@@ -168,7 +168,7 @@ function App() {
 
       <footer className="site-footer">
         <span>© movimento em casa</span>
-        <span className="footer-heart"><Heart size={12} /> feito para você</span>
+        <span className="footer-heart"><Heart size={12} /> Pilates na Parede</span>
       </footer>
     </main>
   )

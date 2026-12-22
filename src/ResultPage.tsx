@@ -26,7 +26,7 @@ function Week({ initialDays, reminder }: { initialDays: number[], reminder: stri
   return (
     <section className="week" aria-labelledby="week-title">
       <h2 id="week-title">Sua primeira semana</h2>
-      <p>Escolha os dias que cabem na sua rotina.</p>
+      <p>Toque nos dias em que quer treinar.</p>
       <div className="week-grid" role="group" aria-label="Dias reservados para o Pilates">
         {weekdays.map((day, i) => {
           const picked = days.includes(i)
@@ -39,7 +39,7 @@ function Week({ initialDays, reminder }: { initialDays: number[], reminder: stri
           )
         })}
       </div>
-      <p className="week-tip" role="status">{days.length ? reminder : 'Marque pelo menos um dia que caiba na sua rotina.'}</p>
+      <p className="week-tip" role="status">{days.length ? reminder : 'Escolha um dia pra começar.'}</p>
     </section>
   )
 }
@@ -56,16 +56,20 @@ export default function ResultPage({ answers, onRestart }: Props) {
       <div className="plan-intro plan-wrap">
         <div className="plan-copy">
           <div className="plan-label"><Check size={18} aria-hidden="true" /> Seu resultado</div>
-          <h1 id="plan-title" ref={heading} tabIndex={-1}>Fortaleça <em>{goal.subject}</em> em casa</h1>
+          <h1 id="plan-title" ref={heading} tabIndex={-1}>{goal.subject} <em>{goal.benefit}</em></h1>
           <div className="plan-facts" aria-label="Suas preferências">
             <span><Clock3 />{time.label}</span>
             <span><CalendarDays />{schedule.label} por semana</span>
           </div>
           <div className="first-class">
-            <h2>Por onde começar</h2>
-            <p>{level.start} {goal.tip}</p>
+            <h2>Seu primeiro treino em casa</h2>
+            <ol>
+              <li><span>1</span><p>Comece pelo vídeo de <strong>aquecimento</strong>.</p></li>
+              <li><span>2</span><p>{level.action} <strong>{level.lesson}</strong>. {level.tip}</p></li>
+              <li><span>3</span><p>{goal.tip}</p></li>
+            </ol>
           </div>
-          <Week initialDays={schedule.days} reminder={reminder} />
+          <Week initialDays={schedule.days} reminder={reminder.tip} />
         </div>
         <figure className="plan-portrait">
           <img src={photoPath('apresentacao', 480)}
@@ -80,20 +84,20 @@ export default function ResultPage({ answers, onRestart }: Props) {
           <div className="program-copy">
             <div className="plan-label">Conheça o programa</div>
             <h2 id="program-title">Pilates na Parede</h2>
-            <p>Abra o cronograma, escolha a aula do dia e acompanhe os movimentos em vídeo, no seu horário.</p>
+            <p>{reminder.benefit}</p>
             <ul>
-              <li><Video />9 módulos em vídeo, com 1 aula cada</li>
-              <li><CalendarDays />Aquecimento e guias para dois níveis</li>
-              <li><Smartphone />Aplicativo, guia de alimentação e 3 bônus</li>
+              <li><Video />9 aulas em vídeo pra seguir no seu ritmo.</li>
+              <li><CalendarDays />Aulas para iniciantes e para quem já pratica.</li>
+              <li><Smartphone />Aplicativo, guia de alimentação e 3 bônus.</li>
             </ul>
           </div>
           <div className="plan-order">
             <p className="price-caption">Programa completo</p>
             <p className="plan-price">R$ 29,90</p>
-            <p className="terms"><strong>R$ 29,39 no Pix</strong> ou R$ 30,89 no cartão à vista.<br />Totais com a taxa da Cakto, sem extras.</p>
+            <p className="terms"><strong>R$ 29,39 no Pix</strong> ou R$ 30,89 no cartão à vista.<br />Esses valores já incluem a taxa da Cakto, sem produtos extras.</p>
             <div className="plan-assurance"><ShieldCheck /> Garantia de 7 dias</div>
             <PurchaseLink />
-            <p className="payment-note"><LockKeyhole size={13} /> Pagamento na Cakto em nova aba</p>
+            <p className="payment-note"><LockKeyhole size={13} /> O pagamento abre em outra aba, na Cakto.</p>
           </div>
         </div>
       </section>
@@ -102,22 +106,22 @@ export default function ResultPage({ answers, onRestart }: Props) {
         <img src={photoPath('tablet', 480)} srcSet={`${photoPath('tablet', 480)} 480w, ${photoPath('tablet', 960)} 960w`}
           sizes="(max-width: 740px) 92vw, 400px" alt="Mulher consultando um tablet na sala" loading="lazy" />
         <div>
-          <div className="plan-label">Perguntas frequentes</div>
-          <h2 id="more-title">Como usar o programa</h2>
+          <div className="plan-label">Dúvidas sobre o programa</div>
+          <h2 id="more-title">E se o dia for corrido?</h2>
           <p>{time.tip}</p>
           <details>
-            <summary>O que vem nos 9 módulos?<ChevronDown /></summary>
+            <summary>Quais são as 9 aulas?<ChevronDown /></summary>
             <ol>{modules.map((name, i) => (
               <li key={name}><span>0{i + 1}</span>{name}{name === level.guide && <small>Para você</small>}</li>
             ))}</ol>
           </details>
           <details>
-            <summary>Como recebo o acesso?<ChevronDown /></summary>
-            <p>Após a aprovação do pagamento, a Cakto envia as instruções para o e-mail informado na compra. Confira também a pasta de spam.</p>
+            <summary>Como faço pra ver as aulas?<ChevronDown /></summary>
+            <p>Assim que o pagamento for aprovado, a Cakto manda as instruções para o e-mail que você usou na compra. Se não encontrar, olhe na pasta de spam.</p>
           </details>
           <details>
-            <summary>Como funciona a garantia?<ChevronDown /></summary>
-            <p>Você tem 7 dias a partir da compra para conhecer o programa. Se decidir não continuar, pode solicitar o reembolso nesse prazo pelo suporte indicado no e-mail de confirmação.</p>
+            <summary>E se eu não gostar?<ChevronDown /></summary>
+            <p>Você tem 7 dias a partir da compra pra pedir seu dinheiro de volta. O contato do suporte está no e-mail de confirmação.</p>
           </details>
           <div className="plan-repeat">
             <p>Programa completo <strong>R$ 29,90</strong></p>

@@ -1,28 +1,31 @@
 const goals = [
   {
-    subject: 'seu abdômen',
-    tip: 'Ao acompanhar a aula, observe como a instrutora mantém o tronco estável enquanto movimenta as pernas.',
+    subject: 'Barriga mais firme',
+    benefit: 'e cintura marcada',
+    tip: 'Nos exercícios pra barriga, pause o vídeo e confira se você está na mesma posição da instrutora.',
   },
   {
-    subject: 'seus glúteos',
-    tip: 'Para dar mais atenção aos glúteos, explore também o bônus Bumbum dos Sonhos.',
+    subject: 'Bumbum mais firme',
+    benefit: 'e empinado',
+    tip: 'Pra fortalecer o bumbum, veja também o bônus “Bumbum dos Sonhos”.',
   },
   {
-    subject: 'suas pernas',
-    tip: 'Nas aulas, observe como a instrutora usa o apoio da parede para controlar a descida e a subida.',
+    subject: 'Pernas mais fortes',
+    benefit: 'e definidas',
+    tip: 'Nos exercícios de pernas, observe como a instrutora usa a parede pra manter o equilíbrio.',
   },
 ]
 
 const levels = [
-  { guide: 'Guia de Pilates Iniciante', start: 'Abra “Comece por aqui”. Depois, veja o aquecimento e acompanhe o Guia de Pilates Iniciante.' },
-  { guide: 'Guia de Pilates Iniciante', start: 'Reveja o aquecimento e retome pelo Guia de Pilates Iniciante para relembrar os movimentos no seu ritmo.' },
-  { guide: 'Guia de Pilates Intermediário', start: 'Depois do aquecimento, conheça o Guia de Pilates Intermediário e reveja a versão iniciante quando precisar.' },
+  { guide: 'Guia de Pilates Iniciante', action: 'Abra a', lesson: 'aula para iniciantes', tip: 'Acompanhe um movimento de cada vez.' },
+  { guide: 'Guia de Pilates Iniciante', action: 'Recomece com a', lesson: 'aula para iniciantes', tip: 'Assim você relembra os movimentos sem pressa.' },
+  { guide: 'Guia de Pilates Intermediário', action: 'Siga a', lesson: 'aula de nível intermediário', tip: 'Se tiver dúvida, reveja o movimento na aula para iniciantes.' },
 ]
 
 const windows = [
-  { label: 'Até 10 min', tip: 'Nos dias mais curtos, use seus minutos para conhecer a aula e reserve outro horário se precisar de mais tempo para praticar.' },
-  { label: '10 a 20 min', tip: 'Com até 20 minutos livres, confira a duração da aula antes de começar e deixe o espaço pronto para aproveitar esse tempo.' },
-  { label: 'Mais de 20 min', tip: 'Com mais de 20 minutos disponíveis, aproveite para rever os movimentos com calma antes de acompanhar a aula.' },
+  { label: 'Até 10 min', tip: 'Só tem 10 minutos? Veja quanto tempo a aula dura. Se não der pra terminar, anote onde parou pra continuar depois.' },
+  { label: '11 a 20 min', tip: 'Se você tem até 20 minutos, deixe a aula escolhida e o espaço livre. Assim você aproveita o tempo pra treinar, sem ficar procurando vídeos.' },
+  { label: 'Mais de 20 min', tip: 'Costuma ter mais de 20 minutos, mas hoje sobrou pouco tempo? Deixe a próxima aula escolhida e marque outro horário na sua semana.' },
 ]
 
 const schedules = [
@@ -32,9 +35,18 @@ const schedules = [
 ]
 
 const reminders = [
-  'Se o dia costuma ficar cheio, escolha um horário logo depois de algo que você já faz, como tomar o café da manhã.',
-  'Para não perder tempo escolhendo, consulte o cronograma no fim de cada treino e anote qual será a próxima aula.',
-  'Se perder um dia, retome na próxima data marcada. Assim, uma pausa não vira motivo para abandonar a semana.',
+  {
+    tip: 'Se o treino fica sempre pra depois, escolha um horário fixo, como antes do banho da noite.',
+    benefit: 'O dia passa e não sobra tempo pra você? Com as aulas no celular, dá pra treinar em casa sem perder tempo no caminho até a academia.',
+  },
+  {
+    tip: 'Terminou o treino? Veja no cronograma qual é a próxima aula. Assim você não perde tempo escolhendo.',
+    benefit: 'Cansada de procurar exercícios e não saber qual fazer? O cronograma mostra a aula do dia. É só dar o play e seguir a instrutora.',
+  },
+  {
+    tip: 'Perdeu um treino? Volte no próximo dia marcado. Não precisa esperar a segunda-feira pra recomeçar.',
+    benefit: 'Começa animada e para depois de uns dias? Com o cronograma, você sabe qual aula vem depois e pode voltar de onde parou.',
+  },
 ]
 
 export function getQuizResult(answers: Record<number, number>) {

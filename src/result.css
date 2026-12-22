@@ -23,7 +23,11 @@
 .plan-facts span, .plan-assurance, .program li, .payment-note, .plan-restart, .plan-portrait figcaption { display: flex; align-items: center; gap: 8px; }
 .plan-facts svg { width: 17px; height: 17px; color: var(--soft); }
 .first-class { border-top: 1px solid var(--hairline); margin-top: 25px; padding-top: 23px; }
-.first-class p, .week h2 + p { margin-top: 8px; }
+.first-class ol { display: grid; gap: 11px; margin-top: 16px; }
+.first-class li { display: flex; align-items: flex-start; gap: 10px; }
+.first-class li > span { display: grid; place-items: center; flex: none; width: 24px; height: 24px; border-radius: 50%; font-size: 13px; font-weight: 700; color: var(--green); background: #e0ebdb; }
+.first-class strong { color: var(--green); }
+.week h2 + p { margin-top: 8px; }
 .week { margin-top: 22px; }
 .week-grid { display: grid; grid-template-columns: repeat(7,minmax(0,1fr)); gap: 7px; margin: 14px 0 12px; }
 .week-grid button { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; min-height: 66px; border-radius: 12px; border: 1px solid #c9d6c9; background: #fffefa; font-size: 13px; font-weight: 600; transition: background-color .15s; }
