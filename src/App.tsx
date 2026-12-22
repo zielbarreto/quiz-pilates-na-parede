@@ -95,7 +95,7 @@ function App() {
           <div className="welcome-copy">
             <span className="eyebrow"><Sparkles size={14} /> QUIZ GRATUITO · PILATES NA PAREDE</span>
             <h1 id="welcome-title">Cansada de treinar <em>e não ver diferença no espelho?</em></h1>
-            <p className="welcome-subtitle">Com o Pilates na Parede, você segue uma sequência de aulas em casa pra <strong>firmar o bumbum, definir as pernas e marcar a cintura.</strong></p>
+            <p className="welcome-subtitle">Com o Pilates na Parede, você segue uma sequência de aulas em casa pra <strong>firmar o bumbum, definir as pernas e afinar a cintura.</strong></p>
             <button className="primary-button welcome-button" onClick={beginQuiz}>
               DESCOBRIR POR ONDE COMEÇAR <ArrowRight size={18} />
             </button>

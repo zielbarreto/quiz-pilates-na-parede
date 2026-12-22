@@ -44,7 +44,7 @@ export const questions: QuizQuestion[] = [
     imageId: 'avanco',
     imageAlt: 'Vanessa fazendo um avanço no tapete da sala',
     options: [
-      { text: 'Deixar a barriga mais firme e marcar a cintura.', imageId: '9004773', imageAlt: 'Mulher sentada no tapete durante uma pausa em casa' },
+      { text: 'Deixar a barriga mais firme e afinar a cintura.', imageId: '9004773', imageAlt: 'Mulher sentada no tapete durante uma pausa em casa' },
       { text: 'Deixar o bumbum mais firme e empinado.', imageId: '6443479', imageAlt: 'Mulher adulta fazendo alongamento em um tapete' },
       { text: 'Ter pernas mais fortes e definidas.', imageId: '6453532', imageAlt: 'Mulher sorrindo enquanto alonga perto do sofá' },
     ],
