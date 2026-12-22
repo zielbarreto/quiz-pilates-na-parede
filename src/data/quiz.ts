@@ -76,7 +76,7 @@ export const questions: QuizQuestion[] = [
   {
     topic: 'Sua semana',
     prompt: 'Quantos dias por semana dá pra treinar em casa?',
-    hint: 'Vamos sugerir alguns dias. Depois, você pode trocar.',
+    hint: 'Pense numa semana normal, mesmo quando a rotina aperta.',
     imageId: 'gluteos',
     imageAlt: 'Vanessa elevando uma perna com apoio no tapete',
     options: [

@@ -27,14 +27,6 @@
 .first-class li { display: flex; align-items: flex-start; gap: 10px; }
 .first-class li > span { display: grid; place-items: center; flex: none; width: 24px; height: 24px; border-radius: 50%; font-size: 13px; font-weight: 700; color: var(--green); background: #e0ebdb; }
 .first-class strong { color: var(--green); }
-.week h2 + p { margin-top: 8px; }
-.week { margin-top: 22px; }
-.week-grid { display: grid; grid-template-columns: repeat(7,minmax(0,1fr)); gap: 7px; margin: 14px 0 12px; }
-.week-grid button { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; min-height: 66px; border-radius: 12px; border: 1px solid #c9d6c9; background: #fffefa; font-size: 13px; font-weight: 600; transition: background-color .15s; }
-.week-grid span { width: 17px; height: 17px; border-radius: 50%; display: grid; place-items: center; border: 1px solid #9bad9e; }
-.week-grid button[aria-pressed=true] { color: white; background: var(--green); border-color: var(--green); }
-.week-grid button[aria-pressed=true] span { background: #d0e6c6; color: var(--green); border: none; }
-.week-tip { font-size: 14px; line-height: 1.55; }
 .plan-portrait { position: relative; border-radius: 50% 50% 16px 16px / 34% 34% 16px 16px; background: #e2e4d8; }
 .plan-portrait img { display: block; width: 100%; aspect-ratio: 2/3; border-radius: inherit; object-fit: cover; }
 .plan-portrait figcaption { background: var(--paper); padding: 13px 22px; border-radius: 32px; position: absolute; bottom: 24px; left: -24px; box-shadow: 0 7px 30px #183c2b16; font-size: 13px; font-weight: 600; }
@@ -73,9 +65,11 @@
 .plan-repeat strong { font-size: 20px; }
 .plan-restart { margin: auto; min-height: 48px; padding: 10px 16px; color: #42604f; font-size: 14px; text-decoration: underline; text-underline-offset: 4px; }
 .plan { padding-bottom: 24px; }
+@media (min-width: 741px) {
+  .plan-portrait { width: min(100%, 320px); justify-self: center; }
+}
 @media (max-width: 950px) {
   .plan-wrap { width: calc(100% - 48px); column-gap: 5%; }
-  .week-grid { gap: 4px; }
 }
 @media (max-width: 740px) {
   .plan { font-size: 15px; }
@@ -90,11 +84,7 @@
   .plan h1 { font-size: clamp(31px, 8.7vw, 46px); margin: 13px 0 15px; }
   .plan-facts { display: grid; font-size: 12px; gap: 5px; align-self: start; }
   .plan-facts svg { width: 15px; height: 15px; }
-  .first-class, .week { grid-column: 1/-1; }
-  .first-class { margin-top: 20px; padding-top: 19px; }
-  .week { margin-top: 20px; }
-  .week-grid button { min-height: 57px; font-size: 12px; border-radius: 9px; gap: 5px; }
-  .week-grid { gap: 5px; margin: 12px 0; }
+  .first-class { grid-column: 1/-1; margin-top: 20px; padding-top: 19px; }
   .program-inner, .plan-more { display: flex; flex-direction: column; align-items: stretch; gap: 24px; }
   .program-inner { padding-block: 32px; }
   .program h2, .plan-more h2 { margin: 10px 0 12px; }
@@ -108,7 +98,5 @@
 @media (max-width: 365px) {
   .plan-wrap { width: calc(100% - 30px); }
   .buy-link { font-size: 14px; gap: 5px; }
-  .week-grid { gap: 3px; }
-  .week-grid button { font-size: 11px; }
   .plan-facts { font-size: 11px; }
 }

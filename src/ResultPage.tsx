@@ -1,11 +1,10 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef } from 'react'
 import { ArrowRight, CalendarDays, Check, ChevronDown, Clock3, Leaf, LockKeyhole, RotateCcw, ShieldCheck, Smartphone, Video } from 'lucide-react'
 import { buildCheckoutUrl, photoPath } from './data/quiz'
 import { getQuizResult } from './data/result'
 import { trackPixelEvent } from './lib/metaPixel'
 import './result.css'
 
-const weekdays = ['Segunda', 'Terça', 'Quarta', 'Quinta', 'Sexta', 'Sábado', 'Domingo']
 const modules = [
   'Comece por aqui', 'Guia de alimentação', 'Aquecimento', 'Guia de Pilates Iniciante',
   'Guia de Pilates Intermediário', 'Aplicativo', 'Bônus: Bumbum dos Sonhos',
@@ -21,33 +20,10 @@ function PurchaseLink() {
   )
 }
 
-function Week({ initialDays, reminder }: { initialDays: number[], reminder: string }) {
-  const [days, setDays] = useState(initialDays)
-  return (
-    <section className="week" aria-labelledby="week-title">
-      <h2 id="week-title">Sua primeira semana</h2>
-      <p>Toque nos dias em que quer treinar.</p>
-      <div className="week-grid" role="group" aria-label="Dias reservados para o Pilates">
-        {weekdays.map((day, i) => {
-          const picked = days.includes(i)
-          return (
-            <button key={day} type="button" aria-label={day} aria-pressed={picked}
-              onClick={() => setDays(picked ? days.filter(d => d !== i) : [...days, i])}>
-              {day.slice(0, 3)}
-              <span>{picked && <Check size={14} strokeWidth={3} aria-hidden="true" />}</span>
-            </button>
-          )
-        })}
-      </div>
-      <p className="week-tip" role="status">{days.length ? reminder : 'Escolha um dia pra começar.'}</p>
-    </section>
-  )
-}
-
 type Props = { answers: Record<number, number>, onRestart: () => void }
 
 export default function ResultPage({ answers, onRestart }: Props) {
-  const { goal, level, time, schedule, reminder } = getQuizResult(answers)
+  const { goal, level, time, frequency, benefit } = getQuizResult(answers)
   const heading = useRef<HTMLHeadingElement>(null)
   useEffect(() => { heading.current?.focus({ preventScroll: true }) }, [])
 
@@ -59,7 +35,7 @@ export default function ResultPage({ answers, onRestart }: Props) {
           <h1 id="plan-title" ref={heading} tabIndex={-1}>{goal.subject} <em>{goal.benefit}</em></h1>
           <div className="plan-facts" aria-label="Suas preferências">
             <span><Clock3 />{time.label}</span>
-            <span><CalendarDays />{schedule.label} por semana</span>
+            <span><CalendarDays />{frequency} por semana</span>
           </div>
           <div className="first-class">
             <h2>Seu primeiro treino em casa</h2>
@@ -69,7 +45,6 @@ export default function ResultPage({ answers, onRestart }: Props) {
               <li><span>3</span><p>{goal.tip}</p></li>
             </ol>
           </div>
-          <Week initialDays={schedule.days} reminder={reminder.tip} />
         </div>
         <figure className="plan-portrait">
           <img src={photoPath('apresentacao', 480)}
@@ -84,7 +59,7 @@ export default function ResultPage({ answers, onRestart }: Props) {
           <div className="program-copy">
             <div className="plan-label">Conheça o programa</div>
             <h2 id="program-title">Pilates na Parede</h2>
-            <p>{reminder.benefit}</p>
+            <p>{benefit}</p>
             <ul>
               <li><Video />9 aulas em vídeo pra seguir no seu ritmo.</li>
               <li><CalendarDays />Aulas para iniciantes e para quem já pratica.</li>

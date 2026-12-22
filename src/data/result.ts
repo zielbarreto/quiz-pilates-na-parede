@@ -28,25 +28,12 @@ const windows = [
   { label: 'Mais de 20 min', tip: 'Costuma ter mais de 20 minutos, mas hoje sobrou pouco tempo? Deixe a próxima aula escolhida e marque outro horário na sua semana.' },
 ]
 
-const schedules = [
-  { label: '1 ou 2 dias', days: [1, 4] },
-  { label: '3 ou 4 dias', days: [0, 2, 4] },
-  { label: '5 dias ou mais', days: [0, 1, 3, 4, 5] },
-]
+const frequencies = ['1 ou 2 dias', '3 ou 4 dias', '5 dias ou mais']
 
-const reminders = [
-  {
-    tip: 'Se o treino fica sempre pra depois, escolha um horário fixo, como antes do banho da noite.',
-    benefit: 'O dia passa e não sobra tempo pra você? Com as aulas no celular, dá pra treinar em casa sem perder tempo no caminho até a academia.',
-  },
-  {
-    tip: 'Terminou o treino? Veja no cronograma qual é a próxima aula. Assim você não perde tempo escolhendo.',
-    benefit: 'Cansada de procurar exercícios e não saber qual fazer? O cronograma mostra a aula do dia. É só dar o play e seguir a instrutora.',
-  },
-  {
-    tip: 'Perdeu um treino? Volte no próximo dia marcado. Não precisa esperar a segunda-feira pra recomeçar.',
-    benefit: 'Começa animada e para depois de uns dias? Com o cronograma, você sabe qual aula vem depois e pode voltar de onde parou.',
-  },
+const benefits = [
+  'O dia passa e não sobra tempo pra você? Com as aulas no celular, dá pra treinar em casa sem perder tempo no caminho até a academia.',
+  'Cansada de procurar exercícios e não saber qual fazer? O cronograma mostra a aula do dia. É só dar o play e seguir a instrutora.',
+  'Começa animada e para depois de uns dias? Com o cronograma, você sabe qual aula vem depois e pode voltar de onde parou.',
 ]
 
 export function getQuizResult(answers: Record<number, number>) {
@@ -54,7 +41,7 @@ export function getQuizResult(answers: Record<number, number>) {
     goal: goals[answers[0]],
     level: levels[answers[1]],
     time: windows[answers[2]],
-    schedule: schedules[answers[3]],
-    reminder: reminders[answers[4]],
+    frequency: frequencies[answers[3]],
+    benefit: benefits[answers[4]],
   }
 }
