@@ -73,6 +73,7 @@ p{margin:0}
 .q-card{background:var(--card);border:1px solid var(--line);border-radius:26px;box-shadow:var(--shadow);padding:clamp(24px,5vw,42px);margin-top:22px}
 .q-kicker{font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--clay-dark);margin-bottom:10px}
 .q-card h2{font-size:clamp(27px,4.6vw,38px);margin-bottom:10px}
+.q-card h2.q-title-solo{margin-bottom:24px}
 .q-sub{color:var(--muted);font-size:16.5px;margin-bottom:24px}
 .options{display:grid;gap:12px}
 .options.grid2{grid-template-columns:1fr 1fr}
@@ -238,6 +239,7 @@ footer{border-top:1px solid var(--line);background:linear-gradient(180deg,#f6f0e
   .q-card{flex:1;display:flex;flex-direction:column;margin-top:14px;padding:18px 16px 10px;border-radius:22px}
   .q-kicker{font-size:12px;margin-bottom:6px}
   .q-card h2{font-size:26px;margin-bottom:6px}
+  .q-card h2.q-title-solo{margin-bottom:20px}
   .q-sub{font-size:15px;line-height:1.4;margin-bottom:14px}
   .options{flex:1;gap:9px;grid-auto-rows:1fr;align-content:stretch}
   .option{padding:12px 14px;font-size:16px;line-height:1.3;min-height:54px;border-radius:14px;gap:11px}
@@ -604,13 +606,12 @@ src="https://www.facebook.com/tr?id=1940532983774136&ev=PageView&noscript=1"
         {v:"joelho", label:"Joelhos sensíveis, medo de forçar", hint:"Evito escada e agachar por receio"},
         {v:"flacidez", label:"Pernas e glúteos sem firmeza, sem volume e com flacidez"}
       ]},
-    { id:"objetivo", kicker:"O que você quer sentir", title:"O que mais você gostava quando você era mais jovem?",
-      sub:"Pense na primeira mudança que faria diferença no seu dia. Ela vira a direção das primeiras semanas do seu plano.",
+    { id:"objetivo", title:"O que mais você gostava quando você era mais jovem?",
       options:[
-        {v:"postura", label:"Postura alinhada e corpo leve", hint:"Ficar em pé e andar sem curvar"},
-        {v:"forca", label:"Pernas e glúteos mais fortes", hint:"Levantar e subir escada com firmeza"},
-        {v:"firmeza", label:"Firmeza e disposição de volta", hint:"Sentir o corpo ativo outra vez"},
-        {v:"confianca", label:"Mover-me com confiança", hint:"Sem medo de forçar ou errar"}
+        {v:"postura", label:"Meu corpo leve e a postura alinhada"},
+        {v:"forca", label:"Minhas pernas e glúteos firmes"},
+        {v:"firmeza", label:"Minha firmeza e disposição"},
+        {v:"confianca", label:"Me mover com confiança, sem medo"}
       ]},
     { id:"tempo", kicker:"Sua rotina", title:"Quanto tempo cabe na sua rotina?",
       sub:"Sem culpa e sem exagero: poucos minutos com constância valem mais do que um treino longo que você abandona.",
@@ -672,8 +673,8 @@ src="https://www.facebook.com/tr?id=1940532983774136&ev=PageView&noscript=1"
   function renderQuestion(){
     var q = questions[step];
     setProgress(step);
-    var html = '<div class="q-card"><div class="q-kicker">' + esc(q.kicker) + '</div>' +
-      '<h2>' + esc(q.title) + '</h2><p class="q-sub">' + esc(q.sub) + '</p><div class="options' + (q.layout === "grid" ? ' grid2' : '') + '" role="group" aria-label="Opções de resposta">';
+    var html = '<div class="q-card">' + (q.kicker ? '<div class="q-kicker">' + esc(q.kicker) + '</div>' : '') +
+      '<h2' + (!q.sub ? ' class="q-title-solo"' : '') + '>' + esc(q.title) + '</h2>' + (q.sub ? '<p class="q-sub">' + esc(q.sub) + '</p>' : '') + '<div class="options' + (q.layout === "grid" ? ' grid2' : '') + '" role="group" aria-label="Opções de resposta">';
     q.options.forEach(function(o){
       /* nenhuma opção abre marcada, nem ao voltar para pergunta já respondida */
       html += '<button type="button" class="option" data-value="' + esc(o.v) + '" aria-pressed="false">' +
