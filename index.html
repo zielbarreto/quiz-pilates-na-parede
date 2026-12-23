@@ -589,10 +589,9 @@ src="https://www.facebook.com/tr?id=1940532983774136&ev=PageView&noscript=1"
   track("PageView", {content_name:"Quiz Pilates na Parede"});
 
   var questions = [
-    { id:"idade", kicker:"Vamos começar por você", title:"Qual é a sua faixa de idade?", layout:"grid",
+    { id:"idade", kicker:"Vamos começar por você", title:"Qual é a sua faixa de idade?", note:true,
       sub:"Seu momento de vida muda o ponto de partida. Responda com sinceridade: o plano se ajusta a você, não o contrário.",
       options:[
-        {v:"menos40", label:"Menos de 40 anos", hint:"Força e prevenção desde já"},
         {v:"40a49", label:"40 a 49 anos", hint:"O corpo pede outro ritmo"},
         {v:"50a59", label:"50 a 59 anos", hint:"Força e mobilidade sem impacto"},
         {v:"60mais", label:"60 anos ou mais", hint:"Autonomia e confiança no movimento"}
@@ -681,7 +680,7 @@ src="https://www.facebook.com/tr?id=1940532983774136&ev=PageView&noscript=1"
         '<span class="dot">✓</span><span>' + esc(o.label) + (o.hint ? '<small>' + esc(o.hint) + '</small>' : '') + '</span></button>';
     });
     html += '</div>';
-    if(q.layout === "grid") html += '<div class="q-note"><span class="check">✓</span><span>Pode voltar e trocar qualquer resposta. Seu plano se ajusta ao que você responder.</span></div>';
+    if(q.note) html += '<div class="q-note"><span class="check">✓</span><span>Pode voltar e trocar qualquer resposta. Seu plano se ajusta ao que você responder.</span></div>';
     if(step > 0) html += '<button type="button" class="back-btn" id="btn-back">← Voltar</button>';
     html += '</div>';
     quizBody.innerHTML = html;
