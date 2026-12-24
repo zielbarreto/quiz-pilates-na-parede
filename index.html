@@ -94,12 +94,6 @@ p{margin:0}
 .result-head h2{font-size:clamp(32px,5.4vw,50px);margin-bottom:10px}
 .result-head .result-profile{font-family:"Lora",Georgia,serif;font-size:clamp(26px,4.4vw,38px);font-weight:700;line-height:1.15;color:var(--clay);margin-bottom:14px}
 .result-head p{font-size:18px;color:#3c4c43}
-.plan{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin:34px 0 10px}
-.plan-card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px}
-.plan-card .label{font-size:12.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--clay-dark);margin-bottom:8px}
-.plan-card h3{font-size:22px;margin-bottom:8px}
-.plan-card p{color:#43534a;font-size:15.5px}
-.plan-card.wide{grid-column:1/-1;background:var(--sage2);border-color:#cfdfd0}
 .section{padding:52px 0 6px}
 .section-head{max-width:760px;margin-bottom:26px}
 .section-head h2{font-size:clamp(29px,4.6vw,42px);margin-bottom:12px}
@@ -250,7 +244,7 @@ footer{border-top:1px solid var(--line);background:linear-gradient(180deg,#f6f0e
   .options.grid2 .option small{font-size:14.5px;margin-top:4px}
   .q-note{margin-top:auto;font-size:14.5px;padding:14px 16px}
   .back-btn{margin-top:4px;padding:8px;min-height:48px;align-self:flex-start}
-  .plan,.receive,.who,.steps,.offer-grid{grid-template-columns:1fr}
+  .receive,.who,.steps,.offer-grid{grid-template-columns:1fr}
   .guarantee{grid-template-columns:1fr;gap:18px;padding:20px;text-align:left;justify-items:stretch}
   .guarantee-seal{min-height:92px;padding:16px 18px;gap:14px;border-radius:16px}
   .guarantee-icon{width:50px;height:50px}
@@ -348,8 +342,6 @@ src="https://www.facebook.com/tr?id=1940532983774136&ev=PageView&noscript=1"
       <p class="result-profile" id="result-profile"></p>
       <p id="result-reading"></p>
     </div>
-
-    <div class="plan" id="plan-grid"></div>
 
     <div class="visual-story">
       <div class="visual-row">
@@ -718,37 +710,14 @@ src="https://www.facebook.com/tr?id=1940532983774136&ev=PageView&noscript=1"
   /* resultado enxuto: dor, foco e próximo passo em 3 frases curtas */
   var profiles = {
     costas:{ name:"Base Postural",
-      reading:"Costas travadas e postura curvada pedem base, não intensidade. Seu plano ativa glúteos e pernas, trabalha a postura e treina sem forçar os joelhos, em sessões curtas em casa, para você buscar ",
-      focus:"Postura e costas com a parede como referência. Corpo mais sustentado, sem terminar o dia pesada." },
+      reading:"Costas travadas e postura curvada pedem base, não intensidade. Seu plano ativa glúteos e pernas, trabalha a postura e treina sem forçar os joelhos, em sessões curtas em casa, para você buscar " },
     rigidez:{ name:"Despertar com Mobilidade",
-      reading:"Acordar rígida e demorar a destravar não é falta de esforço. Seu plano começa com mobilidade e aquecimento guiado, ativa pernas e glúteos em sessões curtas em casa e busca ",
-      focus:"Mobilidade e aquecimento bem feito para destravar com calma e começar o dia com mais leveza." },
+      reading:"Acordar rígida e demorar a destravar não é falta de esforço. Seu plano começa com mobilidade e aquecimento guiado, ativa pernas e glúteos em sessões curtas em casa e busca " },
     joelho:{ name:"Força com Proteção",
-      reading:"Joelhos sensíveis pedem força com controle, não treino pesado. Seu plano fortalece pernas e glúteos com apoio da parede, sem impacto, em sessões curtas em casa, para você buscar ",
-      focus:"Pernas e glúteos fortes com movimentos controlados. A parede dosa a amplitude e protege o joelho." },
+      reading:"Joelhos sensíveis pedem força com controle, não treino pesado. Seu plano fortalece pernas e glúteos com apoio da parede, sem impacto, em sessões curtas em casa, para você buscar " },
     flacidez:{ name:"Firmeza Progressiva",
-      reading:"Falta de firmeza pede o estímulo certo, não agachamento aleatório. Seu plano ativa glúteos, pernas e centro do corpo com progressão gradual, em sessões curtas em casa, para você buscar ",
-      focus:"Ativação de glúteos, pernas e centro do corpo, com progressão gradual e constância." }
+      reading:"Falta de firmeza pede o estímulo certo, não agachamento aleatório. Seu plano ativa glúteos, pernas e centro do corpo com progressão gradual, em sessões curtas em casa, para você buscar " }
   };
-  var rhythm = {
-    "10min":"10 minutos, 3 dias por semana. Pouco tempo, bem usado, você mantém.",
-    "15min":"15 minutos, 4 dias por semana. O ritmo clássico do programa, do tamanho da sua rotina.",
-    "20min":"20 minutos ou mais, 5 dias por semana, respeitando o descanso do corpo.",
-    "flexivel":"10 minutos, 3 dias por semana, quando couber. Dia corrido pede versão curta, não dia zerado."
-  };
-  var care = {
-    iniciante:"Começando do zero: versões base primeiro. Técnica e constância antes de intensidade.",
-    retomando:"Retomando: primeira semana de readaptação. Avance só com o movimento firme.",
-    joelho:"Joelho sensível: amplitude confortável, sem dor no movimento. Dor persistente pede avaliação profissional.",
-    calma:"Com limitação: comece abaixo do seu limite e progrida devagar. Dor intensa ou persistente pede avaliação profissional."
-  };
-  var barrierPlan = {
-    tempo:"Seu plano já nasce curto e direto. Roupa separada, minutos marcados, sem negociar com você.",
-    paro:"O plano começa leve de propósito. Nas primeiras semanas, a meta é não quebrar a sequência.",
-    medo:"Cada aula é guiada passo a passo, com a parede como referência. Você não treina no escuro.",
-    sozinha:"Ordem clara de aulas e próximo passo sempre definido. É apertar o play e seguir a aula guiada."
-  };
-
   function finish(){
     setProgress(questions.length);
     track("QuizComplete", {answers: JSON.stringify(answers)});
@@ -758,19 +727,6 @@ src="https://www.facebook.com/tr?id=1940532983774136&ev=PageView&noscript=1"
     document.getElementById("result-reading").textContent =
       p.reading + (objetivoTxt[answers.objetivo] || objetivoTxt.firmeza) +
       ". Comece hoje pela primeira aula guiada e avance no seu ritmo, sem academia e sem impacto.";
-    var firstLesson = answers.limitacao === "retomando"
-      ? "Comece por aqui, Aquecimento e a primeira prática iniciante para readaptar o corpo."
-      : "Comece por aqui, Aquecimento e a primeira prática do Guia Iniciante. Base bem feita sustenta o progresso.";
-    var cards = [
-      {label:"Foco das primeiras semanas", title:p.name, text:p.focus},
-      {label:"Seu ritmo sugerido", title:"Pouco tempo, toda semana", text:rhythm[answers.tempo] || rhythm["15min"]},
-      {label:"Sua primeira aula", title:"Comece por aqui", text:firstLesson},
-      {label:"Cuidado com o seu corpo", title:"Respeite o seu momento", text:care[answers.limitacao] || care.iniciante},
-      {label:"Para você não desistir", title:"Seu plano para continuar", text:barrierPlan[answers.barreira] || barrierPlan.tempo, wide:true}
-    ];
-    document.getElementById("plan-grid").innerHTML = cards.map(function(c){
-      return '<article class="plan-card' + (c.wide ? ' wide' : '') + '"><div class="label">' + esc(c.label) + '</div><h3>' + esc(c.title) + '</h3><p>' + esc(c.text) + '</p></article>';
-    }).join("");
     track("ViewContent", {content_name:"Resultado: " + p.name, value:29.90, currency:"BRL"});
     show("result");
   }
